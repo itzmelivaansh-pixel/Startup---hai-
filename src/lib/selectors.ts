@@ -7,7 +7,7 @@ import { communities } from "@/data/communities";
 import { demoNotifications, welcomeNotifications } from "@/data/notifications";
 import { comments, posts } from "@/data/posts";
 import { albumRankings, type AlbumRanking } from "@/data/rankings";
-import { users } from "@/data/users";
+import { avatarAlbums, users } from "@/data/users";
 import { hash } from "@/lib/utils";
 
 const albumMap = new Map(albums.map((a) => [a.id, a]));
@@ -20,10 +20,16 @@ export const creditOf = (a: Album) => a.credit ?? getArtist(a.artistId)?.name ??
 
 export const getUser = (s: State, id: ID): User | undefined => (id === "me" ? s.me : users.find((u) => u.id === id));
 export const getUserByName = (s: State, name: string) => (name === s.me.username ? s.me : users.find((u) => u.username === name));
+export const avatarAlbum = (u: User): ID | undefined => avatarAlbums[u.username] ?? u.topIds[0];
 export const allUsers = () => users;
 
 export const getCommunities = (s: State): Community[] => [...s.communities, ...communities];
 export const getCommunity = (s: State, id?: ID) => getCommunities(s).find((c) => c.id === id);
+/** Artists who stand for a community: those who belong to it, then those who share its genres. */
+export function getCommunityArtists(c: Community) {
+  const home = artists.filter((a) => a.communityId === c.id);
+  return [...home, ...artists.filter((a) => !home.includes(a) && a.genres.some((g) => c.genres.includes(g)))];
+}
 export const memberCount = (s: State, c: Community) => c.memberCount + (s.joined.includes(c.id) ? 1 : 0);
 
 /** Seed content written by the demo account only exists for the demo account. */

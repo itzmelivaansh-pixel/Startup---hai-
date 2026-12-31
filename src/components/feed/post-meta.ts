@@ -1,4 +1,4 @@
-import { Flame, HelpCircle, ImageIcon, MessageSquareText, Music2, SlidersVertical } from "lucide-react";
+import { Flame, HelpCircle, ImageIcon, MessageSquareText, Music2, SlidersVertical } from "@/components/ui/icons";
 import type { PostType } from "@/types";
 
 export const postTypes: Record<PostType, { label: string; icon: typeof Flame; prompt: string }> = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Plus } from "lucide-react";
+import { Check, Plus } from "@/components/ui/icons";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AlbumLine } from "@/components/music/album-card";
@@ -27,7 +27,7 @@ export function AddToCollectionDialog({ albumId }: { albumId: string }) {
             const has = c.albumIds.includes(albumId);
             return (
               <li key={c.id}>
-                <button type="button" aria-pressed={has} className="flex w-full items-center justify-between gap-3 rounded-md px-3 py-3 text-left hover:bg-secondary"
+                <button type="button" aria-pressed={has} className="flex w-full items-center justify-between gap-3 rounded-md p-3 text-left hover:bg-card"
                   onClick={() => { actions.updateCollection(c, { albumIds: has ? c.albumIds.filter((i) => i !== albumId) : [...c.albumIds, albumId] }); toast(has ? `Removed from ${c.title}` : `Added to ${c.title}`, { href: `/collections/${c.id}`, action: "Open" }); }}>
                   <span><span className="block font-semibold">{c.title}</span><span className="text-sm text-muted-foreground">{c.albumIds.length} albums</span></span>
                   {has ? <Check className="size-5 text-primary" /> : <Plus className="size-5 text-muted-foreground" />}
@@ -39,7 +39,7 @@ export function AddToCollectionDialog({ albumId }: { albumId: string }) {
         {!mine.length && <p className="text-muted-foreground">You have no collections yet. Start one with this album.</p>}
       </DialogBody>
       <DialogFooter>
-        <Button variant="outline" onClick={() => openOverlay({ kind: "collection", albumId })}>New collection</Button>
+        <Button variant="secondary" onClick={() => openOverlay({ kind: "collection", albumId })}>New collection</Button>
         <Button onClick={closeOverlay}>Done</Button>
       </DialogFooter>
     </DialogContent>
@@ -69,7 +69,7 @@ export function CollectionDialog({ albumId, editId }: { albumId?: string; editId
     <DialogContent title={editing ? "Edit collection" : "New collection"}>
       <DialogBody>
         <Field label="Title"><Input value={title} maxLength={80} placeholder="Albums that changed my life" onChange={(e) => { setTitle(e.target.value); setError(""); }} /></Field>
-        <Field label="Description" hint="Optional"><Textarea className="min-h-20" maxLength={400} value={description} onChange={(e) => setDescription(e.target.value)} /></Field>
+        <Field label="Description" hint="Optional"><Textarea className="min-h-24" maxLength={400} value={description} onChange={(e) => setDescription(e.target.value)} /></Field>
         <div className="space-y-2"><p className="font-semibold">Who can see it</p>
           <div className="flex gap-2">
             <Chip active={visibility === "public"} onClick={() => setVisibility("public")}>Everyone</Chip>
@@ -77,7 +77,7 @@ export function CollectionDialog({ albumId, editId }: { albumId?: string; editId
           </div>
         </div>
         <div className="space-y-2"><p className="font-semibold">Cover <span className="font-normal text-muted-foreground">(artwork from the albums is used otherwise)</span></p><ImageField label="cover" value={cover} onChange={setCover} /></div>
-        <div className="space-y-2"><p className="font-semibold">Albums</p><AlbumPicker value={albumIds} onChange={setAlbumIds} first={store.me.favouriteIds} className="max-h-56" /></div>
+        <div className="space-y-2"><p className="font-semibold">Albums</p><AlbumPicker value={albumIds} onChange={setAlbumIds} first={store.me.favouriteIds} className="max-h-64" /></div>
       </DialogBody>
       <DialogFooter>
         {error && <p role="alert" className="mr-auto text-sm text-destructive">{error}</p>}

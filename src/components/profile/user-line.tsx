@@ -13,11 +13,13 @@ export function UserLine({ user }: { user: User }) {
   const shared = match.sharedArtists.slice(0, 2).map((id) => getArtist(id)?.name).join(" and ");
   return (
     <div className="flex items-center gap-3">
-      <Avatar user={user} className="size-11" />
-      <div className="min-w-0 flex-1 leading-snug">
-        <Link href={`/profile/${user.username}`} className="block truncate font-semibold hover:text-primary">{user.name}</Link>
-        <p className="truncate text-sm text-muted-foreground">{user.id === "me" ? "You" : shared ? `Also likes ${shared}` : user.location}</p>
-      </div>
+      <Link href={`/profile/${user.username}`} className="group flex min-w-0 flex-1 items-center gap-3">
+        <Avatar user={user} link={false} />
+        <span className="min-w-0">
+          <span className="block truncate font-semibold group-hover:text-primary">{user.name}</span>
+          <span className="block truncate text-sm text-muted-foreground">{user.id === "me" ? "You" : shared ? `Also likes ${shared}` : user.location}</span>
+        </span>
+      </Link>
       <FollowButton user={user} />
     </div>
   );

@@ -22,9 +22,9 @@ export function Overlays() {
         {overlay?.kind === "community" && <CommunityDialog />}
         {overlay?.kind === "edit-profile" && <EditProfileDialog />}
       </Dialog>
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-[60] flex justify-center md:bottom-8">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-[calc(80px+env(safe-area-inset-bottom))] z-[60] flex justify-center md:bottom-8">
         {toast && (
-          <div key={toast.id} className="pointer-events-auto flex items-center gap-4 rounded-md bg-foreground px-4 py-2.5 font-semibold text-background shadow-xl shadow-black/40" style={{ animation: "toast-in 180ms ease-out" }}>
+          <div key={toast.id} className="pointer-events-auto flex items-center min-h-11 animate-rise gap-4 rounded-md bg-foreground px-4 py-2 font-semibold text-background shadow-sm">
             {toast.text}
             {toast.href && <Link href={toast.href} className="shrink-0 underline underline-offset-4">{toast.action}</Link>}
           </div>

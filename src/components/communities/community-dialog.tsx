@@ -13,8 +13,6 @@ import { actions, useStore } from "@/lib/store";
 import { closeOverlay, toast } from "@/lib/ui-store";
 import { slugify, uid } from "@/lib/utils";
 
-const tones = ["#7a2338", "#1f5c55", "#234a86", "#8a4b12", "#4c2f80", "#2c5a2a", "#4a4a52"];
-
 export function CommunityDialog() {
   const store = useStore();
   const router = useRouter();
@@ -22,7 +20,6 @@ export function CommunityDialog() {
   const [script, setScript] = useState("");
   const [description, setDescription] = useState("");
   const [genres, setGenres] = useState<string[]>([]);
-  const [tone, setTone] = useState(tones[0]);
   const [cover, setCover] = useState<string>();
   const [error, setError] = useState("");
   const create = () => {
@@ -31,7 +28,7 @@ export function CommunityDialog() {
     const id = slugify(name) || uid("community");
     if (getCommunity(store, id)) return setError("That name is taken. Try another one.");
     const ok = actions.createCommunity({
-      id, name: name.trim(), script: script.trim() || name.trim(), description: description.trim(), tone, cover, genres,
+      id, name: name.trim(), script: script.trim() || name.trim(), description: description.trim(), cover, genres,
       memberCount: 0, moderatorIds: ["me"], rules: ["Argue about the music, not the person."],
     });
     if (!ok) return setError("Your browser's storage is full. Try a smaller cover, or none.");
@@ -44,12 +41,11 @@ export function CommunityDialog() {
       <DialogBody>
         <Field label="Name"><Input value={name} maxLength={40} placeholder="Bengali Rock" onChange={(e) => { setName(e.target.value); setError(""); }} /></Field>
         <Field label="Cover lettering" hint="Any script. Optional"><Input value={script} maxLength={16} placeholder="বাংলা রক" onChange={(e) => setScript(e.target.value)} /></Field>
-        <Field label="What is it for?"><Textarea className="min-h-20" value={description} maxLength={240} onChange={(e) => { setDescription(e.target.value); setError(""); }} /></Field>
+        <Field label="What is it for?"><Textarea className="min-h-24" value={description} maxLength={240} onChange={(e) => { setDescription(e.target.value); setError(""); }} /></Field>
         <div className="space-y-2"><p className="font-semibold">Genres</p>
           <div className="flex flex-wrap gap-2">{allGenres.map((g) => <Chip key={g} active={genres.includes(g)} onClick={() => setGenres(genres.includes(g) ? genres.filter((x) => x !== g) : [...genres, g])}>{g}</Chip>)}</div>
         </div>
-        <div className="space-y-2"><p className="font-semibold">Cover</p>
-          <div className="flex gap-2">{tones.map((t, i) => <button key={t} type="button" aria-label={`Colour ${i + 1}`} aria-pressed={tone === t} onClick={() => setTone(t)} className="size-9 rounded-sm aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-foreground" style={{ background: t }} />)}</div>
+        <div className="space-y-2"><p className="font-semibold">Cover photo <span className="font-normal text-muted-foreground">(your lettering and artists from these genres are used otherwise)</span></p>
           <ImageField label="photo" value={cover} onChange={setCover} />
         </div>
       </DialogBody>

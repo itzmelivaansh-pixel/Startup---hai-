@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { User } from "@/types";
-import { AlbumArt, toneOf } from "@/components/music/artwork";
+import { AlbumArt } from "@/components/music/artwork";
 import { creditOf, pickAlbums } from "@/lib/selectors";
 import { cn } from "@/lib/utils";
 
@@ -14,30 +14,29 @@ export function MusicalIdentity({ user }: { user: User }) {
   if (!list.length) return null;
   const lead = list.length >= 5;
   return (
-    <div className={cn("grid gap-1", lead ? "grid-cols-4 self-start" : "grid-cols-2 self-start")}>
+    <div className={cn("grid gap-2 self-start", lead ? "grid-cols-4" : "grid-cols-2")}>
       {list.map((a, i) => (
-        <Link key={a.id} href={`/albums/${a.id}`} title={`${a.title}, ${creditOf(a)}`}
-          className={cn("transition-opacity hover:opacity-80", lead && i === 0 && "col-span-2 row-span-2")}>
-          <AlbumArt album={a} className="rounded-none" />
+        <Link key={a.id} href={`/albums/${a.id}`} title={`${a.title}, ${creditOf(a)}`} className={cn("group", lead && i === 0 && "col-span-2 row-span-2")}>
+          <AlbumArt album={a} />
         </Link>
       ))}
     </div>
   );
 }
 
-/** Top five, stacked like cassettes on a shelf: spine lettering, number one at the top. */
+/** Top five as a numbered list: the lettering does the work. */
 export function TopFive({ user }: { user: User }) {
   return (
-    <ol className="space-y-1">
+    <ol className="space-y-4">
       {pickAlbums(user.topIds).map((a, i) => (
         <li key={a.id}>
-          <Link href={`/albums/${a.id}`} className="group flex h-14 items-stretch overflow-hidden rounded-[3px] bg-foreground text-background transition-transform duration-150 hover:translate-x-2">
-            <span className="type-wide grid w-11 shrink-0 place-items-center text-xl text-white" style={{ background: toneOf(a.id) }}>{i + 1}</span>
-            <span className="flex min-w-0 flex-1 items-center justify-between gap-3 px-3">
-              <span className="type-narrow truncate py-1 text-2xl leading-tight">{a.title}</span>
-              <span className="max-w-[40%] shrink-0 truncate text-right text-sm leading-tight font-medium opacity-75">{creditOf(a)}</span>
+          <Link href={`/albums/${a.id}`} className="group flex items-center gap-4">
+            <span className="type-wide w-8 shrink-0 text-3xl tabular-nums">{i + 1}</span>
+            <AlbumArt album={a} size={250} className="size-14 shrink-0" />
+            <span className="min-w-0">
+              <span className="heading-5 block truncate group-hover:text-primary">{a.title}</span>
+              <span className="block truncate text-sm text-muted-foreground">{creditOf(a)}</span>
             </span>
-            <AlbumArt album={a} className="h-14 w-14 shrink-0 rounded-none" />
           </Link>
         </li>
       ))}

@@ -86,7 +86,6 @@ export interface Community {
   /** Large lettering for the cover, set in the community's own script. */
   script: string;
   description: string;
-  tone: string;
   cover?: string;
   genres: string[];
   memberCount: number;

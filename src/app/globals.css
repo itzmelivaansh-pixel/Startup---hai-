@@ -1,83 +1,188 @@
 @import "tailwindcss";
 
-/* Design tokens. shadcn/ui variable names, so CLI-added components inherit the look. */
+/*
+ * SIDE A design system. This file is the only place where design values are defined.
+ *
+ * Tailwind's own scales are switched off below ("initial"), so a class outside the
+ * system, such as `p-5` or `text-lg`, produces nothing. `npm test` also reports it.
+ */
+
 :root {
   color-scheme: dark;
-  --background: #17171a;
-  --foreground: #f1efea;
-  --deep: #0e0e10;
-  --card: #1f1f23;
-  --card-foreground: #f1efea;
-  --popover: #222226;
-  --popover-foreground: #f1efea;
-  --primary: #ff4f8b; /* rani pink */
-  --primary-foreground: #160409;
-  --secondary: #2a2a2f;
-  --secondary-foreground: #f1efea;
-  --muted: #29292e;
-  --muted-foreground: #a9a7ad;
-  --accent: #2a2a2f;
-  --accent-foreground: #f1efea;
-  --destructive: #ff7a66;
-  --border: #323238;
-  --input: #45454d;
-  --ring: #ff4f8b;
+
+  /* Neutral ramp: exactly five shades, dark to light. */
+  --ink: #000000;     /* page */
+  --surface: #1f1f1f; /* fills: inputs, quiet buttons, menus */
+  --line: #313131;    /* hairlines, hover on a surface, empty meter bars */
+  --soft: #a8a6a3;    /* secondary text */
+  --paper: #f1efea;   /* primary text */
+
+  /* One accent, for interaction, selection and the main action. */
+  --rani: #ea5788;
+
+  /* Semantic: errors and destructive actions only. */
+  --alert: #ff8a75;
+
+  /* Space between major page sections: phone, tablet, desktop. */
+  --section: 64px;
+  --motion: 200ms cubic-bezier(0.22, 1, 0.36, 1); /* quick start, soft landing */
 }
+@media (width >= 48rem) { :root { --section: 80px; } }
+@media (width >= 64rem) { :root { --section: 96px; } }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-deep: var(--deep);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-*: initial;
+  --color-background: var(--ink);
+  --color-card: var(--surface);
+  --color-border: var(--line);
+  --color-muted-foreground: var(--soft);
+  --color-foreground: var(--paper);
+  --color-primary: var(--rani);
+  --color-primary-foreground: var(--ink);
+  --color-ring: var(--rani);
+  --color-destructive: var(--alert);
+
+  --spacing-section: var(--section);
+}
+
+@theme {
+  /* Type: one family, three weights, eight sizes. */
+  --font-*: initial;
   --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", "Anek Tamil Variable",
     "Anek Malayalam Variable", "Anek Gurmukhi Variable", system-ui, sans-serif;
-  --radius-sm: 2px;
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;   --text-xs--line-height: 1.4;   /* 12 small labels */
+  --text-sm: 0.875rem;  --text-sm--line-height: 1.5;   /* 14 secondary text */
+  --text-base: 1rem;    --text-base--line-height: 1.6; /* 16 body */
+  --text-xl: 1.25rem;   --text-xl--line-height: 1.5;   /* 20 subheadings, lead text */
+  --text-2xl: 1.5rem;   --text-2xl--line-height: 1.2;  /* 24 section headings */
+  --text-3xl: 2rem;     --text-3xl--line-height: 1.2;  /* 32 large headings */
+  --text-5xl: 3rem;     --text-5xl--line-height: 1.1;  /* 48 display */
+  --text-6xl: 4rem;     --text-6xl--line-height: 1.1;  /* 64 hero */
+
+  /* Spacing: 4 8 12 16 24 32 40 48 64 80 96 128. */
+  --spacing: initial;
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+
+  /* Element sizes that are not spacing. 44 is the smallest touch target; 48 is a field or large button. */
+  --size-5: 20px;   /* icon */
+  --size-11: 44px;  /* control */
+  --size-14: 56px;  /* thumbnail, floating button */
+  --size-44: 176px;
+  --size-64: 256px;
+  --height-5: 20px;
+  --height-11: 44px;
+  --height-14: 56px;
+  --min-height-11: 44px;
+  --min-height-14: 56px;
+  --max-height-64: 256px;
+  --min-width-5: 20px;
+  --min-width-11: 44px;
+  --width-36: 144px; /* rating input */
+  --width-40: 160px; /* album in a sideways scroller */
+  --width-60: 240px; /* sidebar */
+
+  --container-*: initial;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-4xl: 56rem;
+  --container-hero: 680px;
+  --container-page: 80rem;
+
+  /* One corner radius. Circles are for people and artists. */
+  --radius-*: initial;
   --radius-md: 4px;
-  --radius-lg: 6px;
+
+  /* Two shadow levels: things that float, and things that take over. */
+  --shadow-*: initial;
+  --shadow-sm: 0 4px 16px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 16px 48px rgb(0 0 0 / 0.6);
+
+  /* One motion setting. */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-*: initial;
+  --animate-fade: fade 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop: pop 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  * { border-color: var(--border); }
-  html { scrollbar-color: var(--input) transparent; }
+  * { border-color: var(--line); }
+  html { scrollbar-color: var(--line) transparent; }
   body {
-    background: var(--background);
-    color: var(--foreground);
+    background: var(--ink);
+    color: var(--paper);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.5;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
   button, [role="button"] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  button:active:not(:disabled), a[data-slot="button"]:active { scale: 0.98; }
+  :focus-visible { outline: 2px solid var(--rani); outline-offset: 2px; }
+  ::selection { background: var(--rani); color: var(--ink); }
+
+  /* Every interactive element, and anything that reacts to its parent, moves the same way. */
+  a, button, label, input, select, textarea, [role="menuitem"], [class*="group-hover:"] {
+    transition: color var(--motion), background-color var(--motion),
+      border-color var(--motion), opacity var(--motion), scale var(--motion);
+  }
 }
 
-/* Anek has a width axis: headlines run wide and heavy, spines run narrow. */
-@utility type-wide { font-stretch: 118%; font-weight: 750; letter-spacing: -0.02em; line-height: 1.05; }
-@utility type-head { font-stretch: 108%; font-weight: 680; letter-spacing: -0.01em; line-height: 1.2; }
-@utility type-narrow { font-stretch: 78%; font-weight: 700; line-height: 0.95; }
+/* Anek has a width axis, so hierarchy comes from shape as well as size. */
+@utility type-wide { font-stretch: 114%; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+@utility type-head { font-stretch: 106%; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
+/* Named heading styles. Each one sets size, width and weight together: use these, not loose sizes. */
+@utility heading-1 { font-size: var(--text-6xl); font-stretch: 114%; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+@utility heading-2 { font-size: var(--text-5xl); font-stretch: 114%; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+@utility heading-3 { font-size: var(--text-3xl); font-stretch: 114%; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+@utility heading-4 { font-size: var(--text-2xl); font-stretch: 106%; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
+@utility heading-5 { font-size: var(--text-xl); font-stretch: 106%; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
+/* The only gradient in the product: the landing headline, on the text itself. */
+@utility text-hero { background: linear-gradient(to right, #ffffff, #9b9b9b); background-clip: text; color: transparent; }
+/* Lettering inside artwork tiles. Its size follows the tile, which is the one exception to the type scale. */
+@utility type-cover { font-stretch: 78%; font-weight: 700; line-height: 1; }
+
+/* Makes a short text link at least 44px tall to the touch, without moving anything. */
+@utility tap { position: relative; display: inline-block; &::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: max(100%, 44px); translate: 0 -50%; } }
+/* A comfortable line: about 68 characters. */
+@utility measure { max-width: 68ch; }
+/* Major sections of a page, one above the other. */
+@utility stack { display: flex; flex-direction: column; gap: var(--section); & > * { min-width: 0; } }
+/* Main column with a side rail on large screens. The rail follows the content elsewhere. */
+@utility with-rail {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section) 64px;
+  @media (width >= 80rem) { grid-template-columns: minmax(0, 1fr) 304px; }
+}
 /* Positioned, so visually hidden text inside a scroller is clipped by it. */
 @utility no-scrollbar { position: relative; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
-@keyframes level-in { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
-@keyframes pop { 40% { transform: scale(1.28); } }
-@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pop { 40% { transform: scale(1.2); } }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

@@ -3,42 +3,44 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Album, Artist } from "@/types";
+import { artAt } from "@/lib/artwork-match";
 import { albums, creditOf } from "@/lib/selectors";
 import { useArtwork } from "@/lib/use-artwork";
-import { cn, hash } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
-const tones = ["#7a2338", "#1f5c55", "#8a4b12", "#2c4577", "#5a3a7a", "#46592b", "#6b3a28", "#3f434d"];
-export const toneOf = (id: string) => tones[hash(id) % tones.length];
+type Size = 250 | 500 | 1000;
+const picture = "absolute inset-0 size-full object-cover transition-[opacity,scale] group-hover:scale-103";
 
 /** Shows official artwork when found. Until then, a plain labelled tile, never an imitation cover. */
-export function AlbumArt({ album, className, eager }: { album: Album; className?: string; eager?: boolean }) {
+export function AlbumArt({ album, className, eager, size = 500 }: { album: Album; className?: string; eager?: boolean; size?: Size }) {
   const art = useArtwork("album", album.id);
   const [ready, setReady] = useState("");
   return (
-    <div className={cn("relative aspect-square w-full overflow-hidden rounded-sm [container-type:size]", className)} style={{ background: toneOf(album.id) }}>
-      <div aria-hidden className="absolute inset-0 flex flex-col justify-between p-[8cqw] text-white">
-        <span className="type-narrow line-clamp-4 text-[clamp(8px,17cqw,72px)] [overflow-wrap:anywhere]">{album.title}</span>
-        <span className="truncate text-[clamp(0px,8cqw,26px)] leading-tight text-white/75">{creditOf(album)}</span>
+    <div className={cn("relative aspect-square w-full overflow-hidden rounded-md bg-border [container-type:size]", className)}>
+      <div aria-hidden className="absolute inset-0 flex flex-col justify-between p-[8cqw]">
+        <span className="type-cover line-clamp-4 text-[17cqw] [overflow-wrap:anywhere]">{album.title}</span>
+        <span className="truncate text-[8cqw] leading-tight text-muted-foreground">{creditOf(album)}</span>
       </div>
       {art && (
         // eslint-disable-next-line @next/next/no-img-element -- remote catalogue artwork, already sized by the provider
-        <img src={art.src} alt={`${album.title} cover`} loading={eager ? "eager" : "lazy"} onLoad={() => setReady(art.src)}
-          className={cn("absolute inset-0 size-full object-cover transition-opacity duration-300", ready === art.src ? "opacity-100" : "opacity-0")} />
+        <img src={artAt(art.src, size)} alt={`${album.title} cover`} loading={eager ? "eager" : "lazy"} onLoad={() => setReady(art.src)}
+          className={cn(picture, ready === art.src ? "opacity-100" : "opacity-0")} />
       )}
     </div>
   );
 }
 
-export function ArtistImage({ artist, className }: { artist: Artist; className?: string }) {
+/** Artists are round, so they never read as an album. */
+export function ArtistImage({ artist, className, size = 500 }: { artist: Artist; className?: string; size?: Size }) {
   const photo = useArtwork("artist", artist.id);
   const [ready, setReady] = useState("");
   return (
-    <div className={cn("relative aspect-square w-full overflow-hidden rounded-full [container-type:size]", className)} style={{ background: toneOf(artist.id) }}>
-      <span aria-hidden className="type-narrow absolute inset-0 grid place-items-center p-[12cqw] text-center text-[clamp(9px,18cqw,56px)] text-white">{artist.name}</span>
+    <div className={cn("relative aspect-square w-full overflow-hidden rounded-full bg-border [container-type:size]", className)}>
+      <span aria-hidden className="type-cover absolute inset-0 grid place-items-center p-[12cqw] text-center text-[16cqw]">{artist.name}</span>
       {photo && (
         // eslint-disable-next-line @next/next/no-img-element -- remote catalogue photo
-        <img src={photo.src} alt={artist.name} loading="lazy" onLoad={() => setReady(photo.src)}
-          className={cn("absolute inset-0 size-full object-cover transition-opacity duration-300", ready === photo.src ? "opacity-100" : "opacity-0")} />
+        <img src={artAt(photo.src, size)} alt={artist.name} loading="lazy" onLoad={() => setReady(photo.src)}
+          className={cn(picture, ready === photo.src ? "opacity-100" : "opacity-0")} />
       )}
     </div>
   );
@@ -47,9 +49,9 @@ export function ArtistImage({ artist, className }: { artist: Artist; className?:
 export function ArtistTile({ artist }: { artist: Artist }) {
   const count = albums.filter((a) => a.artistId === artist.id).length;
   return (
-    <Link href={`/artists/${artist.id}`} className="group block text-center">
+    <Link href={`/artists/${artist.id}`} className="group block min-w-0 text-center">
       <ArtistImage artist={artist} />
-      <p className="mt-3 truncate font-semibold group-hover:text-primary">{artist.name}</p>
+      <p className="mt-4 truncate font-semibold group-hover:text-primary">{artist.name}</p>
       <p className="truncate text-sm text-muted-foreground">{count === 1 ? "1 release" : `${count} releases`}</p>
     </Link>
   );

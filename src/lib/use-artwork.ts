@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { ArtResult } from "@/lib/artwork-match";
 
-const KEY = "side-a:artwork";
+const KEY = "side-a:artwork:2";
 const MAX_AGE = 7 * 86_400_000;
 type Entry = ArtResult & { at: number };
 
@@ -53,10 +53,11 @@ function lookup(key: string) {
   return promise;
 }
 
-export function useArtwork(kind: "album" | "artist", id: string) {
-  const key = `${kind}=${id}`;
+export function useArtwork(kind: "album" | "artist", id: string | undefined) {
+  const key = id ? `${kind}=${id}` : "";
   const [result, setResult] = useState<{ key: string; entry: Entry | null }>();
   useEffect(() => {
+    if (!key) return;
     let live = true;
     restore();
     const known = memory.get(key);

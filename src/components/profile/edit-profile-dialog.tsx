@@ -39,16 +39,16 @@ export function EditProfileDialog() {
     <DialogContent title="Edit profile">
       <DialogBody>
         <ImageField label="photo" value={form.avatar} max={320} onChange={(avatar) => put({ avatar })} />
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <Field label="Name"><Input value={form.name} maxLength={40} onChange={(e) => put({ name: e.target.value })} /></Field>
           <Field label="Username"><Input value={form.username} maxLength={20} autoCapitalize="none" onChange={(e) => put({ username: e.target.value.toLowerCase() })} /></Field>
         </div>
-        <Field label="Bio" hint={`${160 - form.bio.length} left`}><Textarea className="min-h-20" maxLength={160} value={form.bio} onChange={(e) => put({ bio: e.target.value })} /></Field>
+        <Field label="Bio" hint={`${160 - form.bio.length} left`}><Textarea className="min-h-24" maxLength={160} value={form.bio} onChange={(e) => put({ bio: e.target.value })} /></Field>
         <Field label="Location"><Input list="cities" value={form.location} maxLength={40} onChange={(e) => put({ location: e.target.value })} /></Field>
         <datalist id="cities">{cities.map((c) => <option key={c} value={c} />)}</datalist>
         <div className="space-y-2"><p className="font-semibold">Genres</p><div className="flex flex-wrap gap-2">{allGenres.map((g) => <Chip key={g} active={form.genres.includes(g)} onClick={() => put({ genres: flip(form.genres, g) })}>{g}</Chip>)}</div></div>
         <div className="space-y-2"><p className="font-semibold">Favourite artists</p><div className="flex flex-wrap gap-2">{artists.map((a) => <Chip key={a.id} active={form.artistIds.includes(a.id)} onClick={() => put({ artistIds: flip(form.artistIds, a.id) })}>{a.name}</Chip>)}</div></div>
-        <div className="space-y-2"><p className="font-semibold">Top five <span className="font-normal text-muted-foreground">(in the order you pick them)</span></p><AlbumPicker max={5} value={form.topIds} first={me.favouriteIds} onChange={(topIds) => put({ topIds })} className="max-h-56" /></div>
+        <div className="space-y-2"><p className="font-semibold">Top five <span className="font-normal text-muted-foreground">(in the order you pick them)</span></p><AlbumPicker max={5} value={form.topIds} first={me.favouriteIds} onChange={(topIds) => put({ topIds })} className="max-h-64" /></div>
       </DialogBody>
       <DialogFooter>
         {error && <p role="alert" className="mr-auto text-sm text-destructive">{error}</p>}

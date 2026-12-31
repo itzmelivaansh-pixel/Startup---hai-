@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, EyeOff, Flag, Heart, Link2, MessageCircle, MoreHorizontal, Repeat2, Share, Trash2, VolumeX } from "lucide-react";
+import { Bookmark, EyeOff, Flag, Heart, Link2, MessageCircle, MoreHorizontal, Repeat2, Share, Trash2, VolumeX } from "@/components/ui/icons";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { Post } from "@/types";
@@ -42,23 +42,26 @@ export function PostCard({ post, reason, full }: { post: Post; reason?: string; 
   const href = `/post/${post.id}`;
   const Title = full ? "h1" : "h3";
   const isReview = post.type === "review" && album;
-  const act = "flex h-9 items-center gap-1.5 rounded-md px-2 text-muted-foreground transition-colors hover:text-foreground [&_svg]:size-4.5";
+  const act = "flex h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-card hover:text-foreground [&_svg]:size-5";
+
+  const titleStyle = cn("[overflow-wrap:anywhere]", full ? "heading-3 md:heading-2" : "heading-4");
+  const body = "measure whitespace-pre-line [overflow-wrap:anywhere]";
 
   return (
-    <article className="border-b py-6">
-      {reason && !full && <p className="mb-3 text-sm text-muted-foreground">{reason}</p>}
+    <article className={full ? "" : "border-b py-10 last:border-0"}>
+      {reason && !full && <p className="mb-4 text-sm text-muted-foreground">{reason}</p>}
       <div className="flex items-center gap-3">
         <Avatar user={author} />
-        <div className="min-w-0 flex-1 leading-snug">
-          <Link href={`/profile/${author.username}`} className="font-semibold hover:text-primary">{author.name}</Link>
+        <div className="min-w-0 flex-1">
+          <Link href={`/profile/${author.username}`} className="tap font-semibold hover:text-primary">{author.name}</Link>
           <p className="truncate text-sm text-muted-foreground">
             {timeAgo(post.createdAt)}
-            {community && <> in <Link href={`/communities/${community.id}`} className="text-foreground/85 hover:text-primary">{community.name}</Link></>}
+            {community && <> in <Link href={`/communities/${community.id}`} className="text-foreground hover:text-primary">{community.name}</Link></>}
           </p>
         </div>
-        <span className={cn("hidden items-center gap-1.5 text-sm sm:flex", post.type === "hot-take" ? "text-primary" : "text-muted-foreground")}><TypeIcon className="size-4" />{label}</span>
+        <span className="flex items-center gap-2 text-sm text-muted-foreground max-sm:hidden"><TypeIcon className="size-4" />{label}</span>
         <DropdownMenu>
-          <DropdownMenuTrigger aria-label="Post options" className="grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"><MoreHorizontal className="size-5" /></DropdownMenuTrigger>
+          <DropdownMenuTrigger aria-label="Post options" className="-mr-3 grid size-11 place-items-center rounded-md text-muted-foreground hover:bg-card hover:text-foreground"><MoreHorizontal className="size-5" /></DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuItem onSelect={() => sharePost(post.id)}><Link2 />Copy link</DropdownMenuItem>
             {post.authorId === "me" ? (
@@ -74,46 +77,47 @@ export function PostCard({ post, reason, full }: { post: Post; reason?: string; 
         </DropdownMenu>
       </div>
 
-      <div className={cn("mt-4", isReview && "flex gap-4 sm:gap-5")}>
-        {isReview && <Link href={`/albums/${album.id}`} aria-label={album.title} className="w-24 shrink-0 sm:w-36"><AlbumArt album={album} /></Link>}
-        <div className="min-w-0 flex-1">
-          {isReview ? (
-            <>
-              <Title className="type-head text-xl"><Link href={`/albums/${album.id}`} className="hover:text-primary">{album.title}</Link></Title>
-              <p className="text-muted-foreground">{creditOf(album)}, {album.year}</p>
-              <Rating value={post.rating ?? 0} className="mt-1.5" />
-            </>
-          ) : post.title && (
-            <Title className={cn("type-head", full ? "text-2xl sm:text-3xl" : "text-xl")}>{full ? post.title : <Link href={href} className="hover:text-primary">{post.title}</Link>}</Title>
-          )}
-          <p className={cn("max-w-[68ch] whitespace-pre-line [overflow-wrap:anywhere]", post.title || isReview ? "mt-2" : "", full ? "text-lg leading-relaxed" : "", !post.title && !isReview && !full && "text-lg")}>{post.body}</p>
+      {isReview ? (
+        <div className="mt-6 grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 gap-y-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:gap-x-8">
+          <Link href={`/albums/${album.id}`} aria-label={album.title} className="group sm:row-span-2"><AlbumArt album={album} /></Link>
+          <div className="min-w-0 self-center">
+            <Title className={titleStyle}><Link href={full ? `/albums/${album.id}` : href} className="tap hover:text-primary">{album.title}</Link></Title>
+            <p className="mt-1 text-muted-foreground">{creditOf(album)}, {album.year}</p>
+            <Rating value={post.rating ?? 0} className="mt-3" />
+          </div>
+          <p className={cn(body, "max-sm:col-span-2")}>{post.body}</p>
         </div>
-      </div>
+      ) : (
+        <div className="mt-6">
+          {post.title && <Title className={cn(titleStyle, "mb-3 max-w-2xl", full && "mb-6 max-w-none")}>{full ? post.title : <Link href={href} className="tap hover:text-primary">{post.title}</Link>}</Title>}
+          <p className={cn(body, !post.title && "text-xl")}>{post.body}</p>
+        </div>
+      )}
 
       {post.image && (
-        <Link href={href} className="mt-4 block overflow-hidden rounded-md bg-deep">
+        <Link href={href} className="mt-6 block overflow-hidden rounded-md bg-card hover:opacity-80">
           {/* eslint-disable-next-line @next/next/no-img-element -- may be a member's data URL */}
-          <img src={post.image} alt={post.imageAlt || "Photo attached to this post"} className="mx-auto max-h-[34rem] w-full object-contain" />
+          <img src={post.image} alt={post.imageAlt || "Photo attached to this post"} className="mx-auto max-h-[70dvh] w-full object-contain" />
         </Link>
       )}
       {!isReview && album && (
-        <Link href={`/albums/${album.id}`} className="group mt-4 flex max-w-md items-center gap-3 rounded-md bg-card p-2 pr-4 hover:bg-secondary">
-          <AlbumArt album={album} className="size-14 shrink-0" />
+        <Link href={`/albums/${album.id}`} className="group mt-6 flex max-w-md items-center gap-4 rounded-md bg-card p-2 pr-4 hover:bg-border">
+          <AlbumArt album={album} size={250} className="size-14 shrink-0" />
           <span className="min-w-0"><span className="block truncate font-semibold group-hover:text-primary">{album.title}</span><span className="block truncate text-sm text-muted-foreground">{creditOf(album)}, {album.year}</span></span>
         </Link>
       )}
-      {!album && artist && <Link href={`/artists/${artist.id}`} className="mt-3 inline-block text-muted-foreground underline decoration-input underline-offset-4 hover:text-primary">About {artist.name}</Link>}
+      {!album && artist && <Link href={`/artists/${artist.id}`} className="mt-4 inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4 hover:text-primary">About {artist.name}</Link>}
 
-      <div className="mt-4 -ml-2 flex items-center gap-1 sm:gap-3">
+      <div className="mt-4 -mx-2 flex items-center gap-1 sm:gap-2">
         <button type="button" aria-pressed={liked} aria-label={liked ? "Unlike" : "Like"} onClick={() => actions.toggleLike("post", post.id)} className={cn(act, liked && "text-primary hover:text-primary")}>
-          <Heart key={String(liked)} className={liked ? "animate-[pop_240ms_ease-out] fill-current" : ""} /><span className="tabular-nums">{compact(likeCount(store, "post", post))}</span>
+          <Heart key={String(liked)} weight={liked ? "fill" : "regular"} className={liked ? "animate-pop" : ""} /><span className="tabular-nums">{compact(likeCount(store, "post", post))}</span>
         </button>
         <Link href={`${href}#comments`} aria-label="Comments" className={act}><MessageCircle /><span className="tabular-nums">{commentCount(store, post.id)}</span></Link>
         <button type="button" aria-pressed={reposted} aria-label={reposted ? "Undo repost" : "Repost"} onClick={() => { actions.toggleRepost(post.id); toast(reposted ? "Repost removed" : "Reposted to your profile"); }} className={cn(act, reposted && "text-primary hover:text-primary")}>
           <Repeat2 /><span className="tabular-nums">{compact(post.reposts + (reposted ? 1 : 0))}</span>
         </button>
         <span className="flex-1" />
-        <button type="button" aria-pressed={saved} aria-label={saved ? "Remove bookmark" : "Bookmark"} onClick={() => { actions.toggleBookmark(post.id); toast(saved ? "Bookmark removed" : "Saved to your bookmarks"); }} className={cn(act, saved && "text-primary hover:text-primary")}><Bookmark className={saved ? "fill-current" : ""} /></button>
+        <button type="button" aria-pressed={saved} aria-label={saved ? "Remove bookmark" : "Bookmark"} onClick={() => { actions.toggleBookmark(post.id); toast(saved ? "Bookmark removed" : "Saved to your bookmarks"); }} className={cn(act, saved && "text-primary hover:text-primary")}><Bookmark weight={saved ? "fill" : "regular"} /></button>
         <button type="button" aria-label="Share" onClick={() => sharePost(post.id)} className={act}><Share /></button>
       </div>
     </article>

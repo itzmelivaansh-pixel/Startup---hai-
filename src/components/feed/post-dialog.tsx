@@ -1,6 +1,6 @@
 "use client";
 
-import { ImagePlus, X } from "lucide-react";
+import { ImagePlus, X } from "@/components/ui/icons";
 import { useState } from "react";
 import type { ID, PostType } from "@/types";
 import { postTypes } from "@/components/feed/post-meta";
@@ -67,13 +67,13 @@ export function PostDialog({ preset }: { preset: Extract<Overlay, { kind: "post"
               <div className="space-y-3">
                 <div className="relative">
                   {/* eslint-disable-next-line @next/next/no-img-element -- local preview */}
-                  <img src={image} alt="" className="max-h-64 w-full rounded-md bg-deep object-contain" />
+                  <img src={image} alt="" className="max-h-64 w-full rounded-md bg-card object-contain" />
                   <Button size="icon" variant="secondary" aria-label="Remove photo" className="absolute top-2 right-2" onClick={() => setImage("")}><X /></Button>
                 </div>
                 <Field label="Describe the photo" hint="For people using screen readers"><Input value={imageAlt} onChange={(e) => setImageAlt(e.target.value)} /></Field>
               </div>
             ) : (
-              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-input py-8 font-semibold text-muted-foreground focus-within:border-ring hover:text-foreground">
+              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md bg-card py-8 font-semibold text-muted-foreground focus-within:outline-2 focus-within:outline-ring hover:bg-border hover:text-foreground">
                 <ImagePlus className="size-5" />Choose a photo
                 <input type="file" accept="image/*" className="sr-only" onChange={async (e) => {
                   const file = e.target.files?.[0];
@@ -84,8 +84,8 @@ export function PostDialog({ preset }: { preset: Extract<Overlay, { kind: "post"
             {album ? (
               <AlbumLine album={album}><Button size="icon" variant="ghost" aria-label={`Remove ${album.title}`} onClick={() => setAlbumId(undefined)}><X /></Button></AlbumLine>
             ) : picking || type === "recommendation" ? (
-              <AlbumPicker value={[]} max={1} first={store.me.favouriteIds} className="max-h-56" onChange={([id]) => { setAlbumId(id); setPicking(false); setError(""); }} />
-            ) : <Button variant="outline" size="sm" onClick={() => setPicking(true)}>Attach an album</Button>}
+              <AlbumPicker value={[]} max={1} first={store.me.favouriteIds} className="max-h-64" onChange={([id]) => { setAlbumId(id); setPicking(false); setError(""); }} />
+            ) : <Button variant="secondary" onClick={() => setPicking(true)}>Attach an album</Button>}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Community"><Select value={communityId} onChange={(e) => setCommunityId(e.target.value)}><option value="">My followers</option>{getCommunities(store).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></Field>
               {!album && <Field label="Artist"><Select value={artistId} onChange={(e) => setArtistId(e.target.value)}><option value="">None</option>{[...artists].sort((a, b) => a.name.localeCompare(b.name)).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select></Field>}

@@ -29,7 +29,7 @@ export function ReviewDialog({ albumId }: { albumId: string }) {
       <DialogBody>
         <AlbumLine album={album} />
         <div><p className="mb-2 font-semibold">Your rating</p><RatingInput label={`Rate ${album.title}`} value={rating} onChange={(n) => { setRating(n); setError(""); }} /></div>
-        <Field label="Your review" hint="First impressions count"><Textarea className="min-h-44" value={body} maxLength={4000} onChange={(e) => { setBody(e.target.value); setError(""); }} placeholder="Where did you hear it, and what stayed with you?" /></Field>
+        <Field label="Your review" hint="First impressions count"><Textarea className="min-h-32" value={body} maxLength={4000} onChange={(e) => { setBody(e.target.value); setError(""); }} placeholder="Where did you hear it, and what stayed with you?" /></Field>
       </DialogBody>
       <DialogFooter>
         {error && <p role="alert" className="mr-auto text-sm text-destructive">{error}</p>}

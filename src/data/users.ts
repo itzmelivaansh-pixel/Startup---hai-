@@ -50,3 +50,10 @@ export const demoUser: User = {
   favouriteIds: s("blonde nayaab ok-computer rockstar to-pimp-a-butterfly lunch-break bismillah in-rainbows 96"),
   followingIds: s("kabir zoya karthik"),
 };
+
+/** Members without a photo are shown by a favourite cover. Each one here is different, so people stay easy to tell apart. */
+export const avatarAlbums: Record<string, string> = {
+  demo: "ok-computer", kabirwrites: "nayaab", meherplayback: "rockstar", karthiksgramophone: "vinnaithaandi-varuvaayaa",
+  ananyaafterdark: "random-access-memories", gurleenxbass: "moosetape", rohanfeedback: "wish-you-were-here", zoyaonrepeat: "blonde",
+  ishaanunplugged: "aalas-ka-pedh", nikhilmenonmix: "aavesham", taradoeslistening: "bismillah",
+};

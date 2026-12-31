@@ -2,44 +2,70 @@
 
 import Link from "next/link";
 import type { Community } from "@/types";
+import { ArtistImage } from "@/components/music/artwork";
 import { JoinButton } from "@/components/shared/follow-button";
-import { memberCount } from "@/lib/selectors";
+import { getCommunityArtists, memberCount } from "@/lib/selectors";
 import { useStore } from "@/lib/store";
 import { cn, plural } from "@/lib/utils";
 
-/** Covers are lettering in the community's own script, unless a photo was uploaded. */
-export function CommunityCover({ community, className }: { community: Community; className?: string }) {
+/** The community's name in its own script, beside artists people talk about there. An uploaded photo replaces both. */
+export function CommunityCover({ community, photos = 1, className }: { community: Community; photos?: number; className?: string }) {
+  const artists = getCommunityArtists(community).slice(0, photos);
+  // Lettering fills the space left of the photos, whatever its length.
+  const fit = 100 / Math.max(3, [...community.script].length);
   return (
-    <div className={cn("relative aspect-[2/1] w-full overflow-hidden rounded-sm [container-type:size]", className)} style={{ background: community.tone }}>
+    <div className={cn("relative flex aspect-[2/1] w-full overflow-hidden rounded-md bg-card [container-type:size]", className)}>
       {community.cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- member's data URL
         <img src={community.cover} alt="" className="size-full object-cover" />
       ) : (
-        <span aria-hidden className="absolute inset-x-[5cqw] bottom-[6cqh] text-[min(16.5cqw,54cqh)] leading-[1.15] font-extrabold whitespace-nowrap text-white/90 [font-stretch:90%]">{community.script}</span>
+        <>
+          <span aria-hidden className="flex min-w-0 flex-1 items-end overflow-hidden p-[6cqh] [container-type:inline-size]">
+            <span className="leading-tight font-bold whitespace-nowrap" style={{ fontSize: `min(${1.2 * fit}cqi, 4rem)` }}>{community.script}</span>
+          </span>
+          {artists.map((a, i) => <ArtistImage key={a.id} artist={a} className={cn("h-full w-auto shrink-0 rounded-none", i > 0 && "max-md:hidden")} />)}
+        </>
       )}
     </div>
   );
 }
 
+/** A square stand-in for lists. */
+export function CommunityThumb({ community, className }: { community: Community; className?: string }) {
+  const [artist] = getCommunityArtists(community);
+  const box = cn("size-14 shrink-0 rounded-md", className);
+  if (community.cover) {
+    // eslint-disable-next-line @next/next/no-img-element -- member's data URL
+    return <img src={community.cover} alt="" className={cn("object-cover", box)} />;
+  }
+  return artist ? <ArtistImage artist={artist} size={250} className={box} />
+    : <span aria-hidden className={cn("grid place-items-center bg-border text-xl font-bold", box)}>{[...community.script][0]}</span>;
+}
+
+export const Members = ({ community }: { community: Community }) => <span className="text-sm text-muted-foreground">{plural(memberCount(useStore(), community), "member")}</span>;
+
+export const CommunityGrid = ({ communities }: { communities: Community[] }) => (
+  <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">{communities.map((c) => <CommunityCard key={c.id} community={c} />)}</div>
+);
+
 export function CommunityCard({ community }: { community: Community }) {
   return (
-    <div className="min-w-0">
+    <div className="flex min-w-0 flex-col">
       <Link href={`/communities/${community.id}`} className="group block">
         <CommunityCover community={community} />
-        <p className="mt-3 truncate text-lg font-semibold group-hover:text-primary">{community.name}</p>
+        <p className="heading-5 mt-4 truncate group-hover:text-primary">{community.name}</p>
       </Link>
-      <p className="mt-0.5 line-clamp-2 min-h-12 text-muted-foreground">{community.description}</p>
-      <div className="mt-3 flex items-center justify-between"><Members community={community} /><JoinButton community={community} /></div>
+      <p className="mt-2 line-clamp-2 text-muted-foreground">{community.description}</p>
+      <div className="mt-auto flex items-center justify-between pt-4"><Members community={community} /><JoinButton community={community} /></div>
     </div>
   );
 }
-export const Members = ({ community }: { community: Community }) => <span className="text-sm text-muted-foreground">{plural(memberCount(useStore(), community), "member")}</span>;
 
 export function CommunityLine({ community }: { community: Community }) {
   return (
-    <div className="flex items-center gap-3">
-      <Link href={`/communities/${community.id}`} className="group flex min-w-0 flex-1 items-center gap-3">
-        <CommunityCover community={community} className="aspect-square size-11 shrink-0" />
+    <div className="flex items-center gap-4">
+      <Link href={`/communities/${community.id}`} className="group flex min-w-0 flex-1 items-center gap-4">
+        <CommunityThumb community={community} />
         <span className="min-w-0"><span className="block truncate font-semibold group-hover:text-primary">{community.name}</span><Members community={community} /></span>
       </Link>
       <JoinButton community={community} />

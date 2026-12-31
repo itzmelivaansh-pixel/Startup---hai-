@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Compass, House, Layers, ListOrdered, PenLine, Search, Settings, UserRound, UsersRound } from "lucide-react";
+import { Bell, Compass, House, Layers, ListOrdered, PenLine, Search, Settings, UserRound, UsersRound } from "@/components/ui/icons";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => { if (signedOut) router.replace("/onboarding"); }, [signedOut, router]);
 
   if (!hydrated || signedOut) {
-    return <div className="grid min-h-dvh place-items-center"><Wordmark className="text-4xl" /></div>;
+    return <div className="grid min-h-dvh place-items-center"><Wordmark className="text-3xl" /></div>;
   }
 
   const unread = unreadCount(store);
@@ -46,50 +46,50 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return pathname.startsWith(href);
   };
   const badge = (className: string) => unread > 0 && (
-    <span className={cn("grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground", className)}>{unread}<span className="sr-only"> unread</span></span>
+    <span className={cn("grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground", className)}>{unread}<span className="sr-only"> unread</span></span>
   );
 
   return (
     <>
       <a href="#main" className="sr-only z-50 bg-primary px-4 py-2 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to content</a>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col bg-deep py-6 md:flex lg:w-60">
-        <Link href="/" className="px-3 text-center lg:px-7 lg:text-left"><Wordmark className="hidden lg:inline-flex" /><Wordmark className="text-base lg:hidden [&>span:first-child]:hidden" /></Link>
-        <nav aria-label="Main" className="mt-9 flex flex-1 flex-col gap-0.5 px-3 lg:px-4">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col overflow-y-auto py-6 md:flex lg:w-60">
+        <Link href="/" className="flex min-h-11 items-center justify-center px-3 lg:justify-start lg:px-8"><Wordmark className="hidden lg:inline-flex" /><Wordmark className="text-xl lg:hidden [&>span:first-child]:hidden" /></Link>
+        <nav aria-label="Main" className="mt-8 flex flex-1 flex-col gap-1 px-4">
           {nav.map(({ href, label, icon: Icon }) => {
             const on = isActive(href);
             return (
               <Link key={href} href={href} aria-current={on ? "page" : undefined} title={label}
-                className={cn("relative flex h-11 items-center justify-center gap-3.5 rounded-md text-lg transition-colors lg:justify-start lg:px-3", on ? "bg-secondary font-bold text-foreground" : "text-muted-foreground hover:text-foreground")}>
-                <Icon className={cn("size-5", on && "text-primary")} />
+                className={cn("relative flex h-12 shrink-0 items-center justify-center gap-4 rounded-md lg:justify-start lg:px-4", on ? "font-semibold text-foreground" : "text-muted-foreground hover:bg-card hover:text-foreground")}>
+                <Icon weight={on ? "fill" : "regular"} className={cn("size-5", on && "text-primary")} />
                 <span className="sr-only lg:not-sr-only">{label}</span>
-                {label === "Notifications" && badge("absolute top-1 right-1.5 lg:static lg:ml-auto")}
+                {label === "Notifications" && badge("absolute top-1 right-0 lg:static lg:ml-auto")}
               </Link>
             );
           })}
         </nav>
-        <div className="px-3 lg:px-4">
-          <Button className="w-full max-lg:px-0" size="lg" onClick={() => openOverlay({ kind: "post" })} aria-label="Write a post"><PenLine /><span className="hidden lg:inline">Write a post</span></Button>
+        <div className="px-4 pt-6">
+          <Button variant="secondary" className="w-full max-lg:px-0" size="lg" onClick={() => openOverlay({ kind: "post" })} aria-label="Write a post"><PenLine /><span className="hidden lg:inline">Write a post</span></Button>
         </div>
       </aside>
 
-      <div className="md:pl-20 lg:pl-60">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b bg-background px-4 md:h-18 md:px-8">
-          <Link href="/" className="md:hidden"><Wordmark className="text-xl" /></Link>
+      <div className="md:pl-20 lg:pl-(--width-60)">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 bg-background px-4 md:h-20 md:px-8 lg:px-12">
+          <Link href="/" className="flex min-h-11 items-center md:hidden"><Wordmark className="text-xl" /></Link>
           <div className="hidden flex-1 md:block"><SearchBar /></div>
-          <Link href="/explore?focus=1" aria-label="Search" className="grid size-10 place-items-center md:hidden"><Search className="size-5.5" /></Link>
-          <Link href={`/profile/${store.me.username}`} className="hidden items-center gap-2.5 md:flex"><Avatar user={store.me} link={false} className="size-9" /><span className="font-semibold max-lg:sr-only">{store.me.name}</span></Link>
+          <Link href="/explore?focus=1" aria-label="Search" className="-mr-3 grid size-11 place-items-center md:hidden"><Search className="size-6" /></Link>
+          <Link href={`/profile/${store.me.username}`} className="hidden min-h-11 items-center gap-3 hover:text-primary md:flex"><Avatar user={store.me} link={false} /><span className="font-semibold max-lg:sr-only">{store.me.name}</span></Link>
         </header>
-        <main id="main" className="mx-auto max-w-[1240px] px-4 pt-6 pb-32 md:px-8 md:pt-8 md:pb-16">{children}</main>
+        <main id="main" className="mx-auto max-w-page px-4 pt-8 pb-32 md:px-8 md:pt-10 lg:px-12">{children}</main>
       </div>
 
       {/^\/($|explore|communities|profile)/.test(pathname) && <button type="button" onClick={() => openOverlay({ kind: "post" })} aria-label="Write a post"
-        className="fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-black/50 md:hidden"><PenLine className="size-6" /></button>}
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-deep pb-[env(safe-area-inset-bottom)] md:hidden">
+        className="fixed right-4 bottom-[calc(80px+env(safe-area-inset-bottom))] z-30 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm hover:bg-foreground md:hidden"><PenLine className="size-6" /></button>}
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
         {nav.filter((n) => n.mobile).map(({ href, label, icon: Icon }) => {
           const on = isActive(href);
           return (
-            <Link key={href} href={href} aria-current={on ? "page" : undefined} className={cn("relative flex h-15 flex-col items-center justify-center gap-1 text-[0.72rem]", on ? "font-bold text-foreground" : "text-muted-foreground")}>
-              <Icon className={cn("size-5.5", on && "text-primary")} />{label}
+            <Link key={href} href={href} aria-current={on ? "page" : undefined} className={cn("relative flex h-16 min-w-0 flex-col items-center justify-center gap-1 text-xs", on ? "font-semibold text-foreground" : "text-muted-foreground")}>
+              <Icon weight={on ? "fill" : "regular"} className={cn("size-6", on && "text-primary")} />{label}
               {label === "Notifications" && badge("absolute top-1 left-1/2 ml-1")}
             </Link>
           );
