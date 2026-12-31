@@ -1,0 +1,27 @@
+"use client";
+
+import { ImagePlus } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { readImage } from "@/lib/image";
+
+export function ImageField({ label, value, onChange, max = 1000 }: { label: string; value?: string; onChange: (src: string | undefined) => void; max?: number }) {
+  const [error, setError] = useState("");
+  return (
+    <div className="flex items-center gap-3">
+      {value && (
+        // eslint-disable-next-line @next/next/no-img-element -- local preview
+        <img src={value} alt="" className="size-14 rounded-sm object-cover" />
+      )}
+      <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-input px-4 font-semibold focus-within:border-ring hover:bg-secondary">
+        <ImagePlus className="size-4" />{value ? `Change ${label}` : `Add ${label}`}
+        <input type="file" accept="image/*" className="sr-only" onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (file) try { onChange(await readImage(file, max)); setError(""); } catch (err) { setError((err as Error).message); }
+        }} />
+      </label>
+      {value && <Button variant="ghost" size="sm" onClick={() => onChange(undefined)}>Remove</Button>}
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+    </div>
+  );
+}
