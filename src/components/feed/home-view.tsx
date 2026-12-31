@@ -100,8 +100,8 @@ function LatestReviews() {
           return (
             <Link key={r.id} href={`/post/${r.id}`} className="group w-40 shrink-0 snap-start scroll-ml-4 md:w-auto" aria-label={`${name}'s review of ${a.title}`}>
               <AlbumArt album={a} />
-              <p className="mt-4 truncate font-semibold group-hover:text-primary">{a.title}</p>
-              <p className="truncate text-sm text-muted-foreground">Reviewed by {name}</p>
+              <p className="mt-4 line-clamp-2 font-semibold group-hover:text-primary">{a.title}</p>
+              <p className="line-clamp-2 text-sm text-muted-foreground">By {name}</p>
               <Rating value={r.rating ?? 0} className="mt-2 text-sm" />
             </Link>
           );

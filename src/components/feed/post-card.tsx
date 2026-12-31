@@ -54,7 +54,7 @@ export function PostCard({ post, reason, full }: { post: Post; reason?: string; 
         <Avatar user={author} />
         <div className="min-w-0 flex-1">
           <Link href={`/profile/${author.username}`} className="tap font-semibold hover:text-primary">{author.name}</Link>
-          <p className="truncate text-sm text-muted-foreground">
+          <p className="line-clamp-2 text-sm text-muted-foreground">
             {timeAgo(post.createdAt)}
             {community && <> in <Link href={`/communities/${community.id}`} className="text-foreground hover:text-primary">{community.name}</Link></>}
           </p>
@@ -103,7 +103,7 @@ export function PostCard({ post, reason, full }: { post: Post; reason?: string; 
       {!isReview && album && (
         <Link href={`/albums/${album.id}`} className="group mt-6 flex max-w-md items-center gap-4 rounded-md bg-card p-2 pr-4 hover:bg-border">
           <AlbumArt album={album} size={250} className="size-14 shrink-0" />
-          <span className="min-w-0"><span className="block truncate font-semibold group-hover:text-primary">{album.title}</span><span className="block truncate text-sm text-muted-foreground">{creditOf(album)}, {album.year}</span></span>
+          <span className="min-w-0"><span className="line-clamp-2 font-semibold group-hover:text-primary">{album.title}</span><span className="line-clamp-2 text-sm text-muted-foreground">{creditOf(album)}, {album.year}</span></span>
         </Link>
       )}
       {!album && artist && <Link href={`/artists/${artist.id}`} className="mt-4 inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4 hover:text-primary">About {artist.name}</Link>}

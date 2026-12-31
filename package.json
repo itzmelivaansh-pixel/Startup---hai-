@@ -13,9 +13,9 @@
   "dependencies": {
     "@fontsource-variable/anek-devanagari": "^6.0.0",
     "@fontsource-variable/anek-gurmukhi": "^6.0.0",
-    "@fontsource-variable/anek-latin": "^6.0.1",
     "@fontsource-variable/anek-malayalam": "^6.0.0",
     "@fontsource-variable/anek-tamil": "^6.0.0",
+    "@fontsource-variable/commit-mono": "^6.0.2",
     "@phosphor-icons/react": "^2.1.10",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

@@ -13,8 +13,8 @@ export function AlbumCard({ album }: { album: Album }) {
   return (
     <Link href={`/albums/${album.id}`} className="group block min-w-0">
       <AlbumArt album={album} />
-      <p className="mt-4 truncate font-semibold group-hover:text-primary">{album.title}</p>
-      <p className="truncate text-sm text-muted-foreground">{creditOf(album)}, {album.year}</p>
+      <p className="mt-4 line-clamp-2 font-semibold group-hover:text-primary">{album.title}</p>
+      <p className="line-clamp-2 text-sm text-muted-foreground">{creditOf(album)}, {album.year}</p>
       <Rating value={average} className="mt-2 text-sm" />
     </Link>
   );
@@ -39,8 +39,8 @@ export function AlbumLine({ album, children }: { album: Album; children?: React.
       <Link href={`/albums/${album.id}`} className="group flex min-w-0 flex-1 items-center gap-4">
         <AlbumArt album={album} size={250} className="size-14 shrink-0" />
         <span className="min-w-0">
-          <span className="block truncate font-semibold group-hover:text-primary">{album.title}</span>
-          <span className="block truncate text-sm text-muted-foreground">{creditOf(album)}, {album.year}</span>
+          <span className="line-clamp-2 font-semibold group-hover:text-primary">{album.title}</span>
+          <span className="line-clamp-2 text-sm text-muted-foreground">{creditOf(album)}, {album.year}</span>
         </span>
       </Link>
       {children}

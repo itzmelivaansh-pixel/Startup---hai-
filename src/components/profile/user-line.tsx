@@ -16,8 +16,8 @@ export function UserLine({ user }: { user: User }) {
       <Link href={`/profile/${user.username}`} className="group flex min-w-0 flex-1 items-center gap-3">
         <Avatar user={user} link={false} />
         <span className="min-w-0">
-          <span className="block truncate font-semibold group-hover:text-primary">{user.name}</span>
-          <span className="block truncate text-sm text-muted-foreground">{user.id === "me" ? "You" : shared ? `Also likes ${shared}` : user.location}</span>
+          <span className="line-clamp-2 font-semibold group-hover:text-primary">{user.name}</span>
+          <span className="line-clamp-2 text-sm text-muted-foreground">{user.id === "me" ? "You" : shared ? `Also likes ${shared}` : user.location}</span>
         </span>
       </Link>
       <FollowButton user={user} />

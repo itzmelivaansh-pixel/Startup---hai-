@@ -44,7 +44,7 @@ export function AlbumPicker({ value, onChange, max = 50, first = [], className }
                 <AlbumArt album={a} size={250} className={on ? "outline-2 outline-offset-2 outline-primary" : ""} />
                 {on && <span className="absolute top-2 right-2 grid size-6 place-items-center rounded-full bg-primary text-primary-foreground"><Check className="size-4" /></span>}
               </span>
-              <span className="mt-2 block truncate text-sm group-hover:text-primary">{a.title}</span>
+              <span className="mt-2 line-clamp-2 text-sm group-hover:text-primary">{a.title}</span>
             </button>
           );
         })}

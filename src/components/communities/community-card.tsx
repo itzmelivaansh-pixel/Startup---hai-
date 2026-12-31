@@ -53,7 +53,7 @@ export function CommunityCard({ community }: { community: Community }) {
     <div className="flex min-w-0 flex-col">
       <Link href={`/communities/${community.id}`} className="group block">
         <CommunityCover community={community} />
-        <p className="heading-5 mt-4 truncate group-hover:text-primary">{community.name}</p>
+        <p className="heading-5 mt-4 line-clamp-2 group-hover:text-primary">{community.name}</p>
       </Link>
       <p className="mt-2 line-clamp-2 text-muted-foreground">{community.description}</p>
       <div className="mt-auto flex items-center justify-between pt-4"><Members community={community} /><JoinButton community={community} /></div>
@@ -66,7 +66,7 @@ export function CommunityLine({ community }: { community: Community }) {
     <div className="flex items-center gap-4">
       <Link href={`/communities/${community.id}`} className="group flex min-w-0 flex-1 items-center gap-4">
         <CommunityThumb community={community} />
-        <span className="min-w-0"><span className="block truncate font-semibold group-hover:text-primary">{community.name}</span><Members community={community} /></span>
+        <span className="min-w-0"><span className="line-clamp-2 font-semibold group-hover:text-primary">{community.name}</span><Members community={community} /></span>
       </Link>
       <JoinButton community={community} />
     </div>

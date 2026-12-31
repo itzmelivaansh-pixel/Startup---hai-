@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/anek-latin/wdth.css";
+import "@fontsource-variable/commit-mono";
 import "@fontsource-variable/anek-devanagari/wdth.css";
 import "@fontsource-variable/anek-tamil/wdth.css";
 import "@fontsource-variable/anek-malayalam/wdth.css";

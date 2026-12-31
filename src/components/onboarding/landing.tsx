@@ -57,7 +57,7 @@ export function Landing({ onStart }: { onStart: () => void }) {
       <main id="main" className="stack mx-auto max-w-page overflow-x-clip px-4 pt-32 pb-section sm:px-8 lg:gap-32 lg:px-12">
         <section className="grid items-center gap-12 lg:min-h-[calc(100dvh-14rem)] lg:grid-cols-2 lg:gap-16">
           <div className="max-w-hero">
-            <h1 className="text-hero heading-2 w-fit sm:heading-1"><span className="sm:block">Your shelf says</span> <span className="sm:block">a lot about you</span></h1>
+            <h1 className="text-hero heading-2 w-fit sm:heading-1 lg:heading-2 xl:heading-1"><span className="sm:block">Your shelf says</span> <span className="sm:block">a lot about you</span></h1>
             <p className="mt-6 max-w-md text-xl text-muted-foreground">Rate albums, argue about them, and find people across India who hear music the way you do.</p>
             <div className="mt-10 flex flex-wrap items-center gap-2">
               {start}
@@ -159,7 +159,7 @@ function OrderedList() {
       <p className="mt-1 text-sm text-muted-foreground">By {member(list.ownerId).name}</p>
       <ol className="mt-6 space-y-4">
         {pickAlbums(list.albumIds).map((a, i) => (
-          <li key={a.id} className="flex items-center gap-4"><span className="type-wide w-8 shrink-0 text-2xl tabular-nums">{i + 1}</span><AlbumArt album={a} size={250} className="size-14 shrink-0" /><div className="min-w-0"><p className="truncate font-semibold">{a.title}</p><p className="truncate text-sm text-muted-foreground">{creditOf(a)}, {a.year}</p></div></li>
+          <li key={a.id} className="flex items-center gap-4"><span className="type-wide w-8 shrink-0 text-2xl tabular-nums">{i + 1}</span><AlbumArt album={a} size={250} className="size-14 shrink-0" /><div className="min-w-0"><p className="line-clamp-2 font-semibold">{a.title}</p><p className="line-clamp-2 text-sm text-muted-foreground">{creditOf(a)}, {a.year}</p></div></li>
         ))}
       </ol>
     </div>

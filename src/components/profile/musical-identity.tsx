@@ -34,8 +34,8 @@ export function TopFive({ user }: { user: User }) {
             <span className="type-wide w-8 shrink-0 text-3xl tabular-nums">{i + 1}</span>
             <AlbumArt album={a} size={250} className="size-14 shrink-0" />
             <span className="min-w-0">
-              <span className="heading-5 block truncate group-hover:text-primary">{a.title}</span>
-              <span className="block truncate text-sm text-muted-foreground">{creditOf(a)}</span>
+              <span className="heading-5 line-clamp-2 group-hover:text-primary">{a.title}</span>
+              <span className="line-clamp-2 text-sm text-muted-foreground">{creditOf(a)}</span>
             </span>
           </Link>
         </li>

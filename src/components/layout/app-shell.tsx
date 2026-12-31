@@ -17,10 +17,10 @@ import { cn } from "@/lib/utils";
 const nav = [
   { href: "/", label: "Home", icon: House, mobile: true },
   { href: "/explore", label: "Explore", icon: Compass, mobile: true },
-  { href: "/communities", label: "Communities", icon: UsersRound, mobile: true },
+  { href: "/communities", label: "Communities", short: "Community", icon: UsersRound, mobile: true },
   { href: "/collections", label: "Collections", icon: Layers },
   { href: "/rankings", label: "Rankings", icon: ListOrdered },
-  { href: "/notifications", label: "Notifications", icon: Bell, mobile: true },
+  { href: "/notifications", label: "Notifications", short: "Alerts", icon: Bell, mobile: true },
   { href: "/profile", label: "Profile", icon: UserRound, mobile: true },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
@@ -60,9 +60,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <Link key={href} href={href} aria-current={on ? "page" : undefined} title={label}
                 className={cn("relative flex h-12 shrink-0 items-center justify-center gap-4 rounded-md lg:justify-start lg:px-4", on ? "font-semibold text-foreground" : "text-muted-foreground hover:bg-card hover:text-foreground")}>
-                <Icon weight={on ? "fill" : "regular"} className={cn("size-5", on && "text-primary")} />
+                <Icon weight={on ? "fill" : "regular"} className={cn("size-5 shrink-0", on && "text-primary")} />
                 <span className="sr-only lg:not-sr-only">{label}</span>
-                {label === "Notifications" && badge("absolute top-1 right-0 lg:static lg:ml-auto")}
+                {label === "Notifications" && badge("absolute top-1 right-0 lg:right-auto lg:left-6")}
               </Link>
             );
           })}
@@ -85,11 +85,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/^\/($|explore|communities|profile)/.test(pathname) && <button type="button" onClick={() => openOverlay({ kind: "post" })} aria-label="Write a post"
         className="fixed right-4 bottom-[calc(80px+env(safe-area-inset-bottom))] z-30 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm hover:bg-foreground md:hidden"><PenLine className="size-6" /></button>}
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
-        {nav.filter((n) => n.mobile).map(({ href, label, icon: Icon }) => {
+        {nav.filter((n) => n.mobile).map(({ href, label, short, icon: Icon }) => {
           const on = isActive(href);
           return (
             <Link key={href} href={href} aria-current={on ? "page" : undefined} className={cn("relative flex h-16 min-w-0 flex-col items-center justify-center gap-1 text-xs", on ? "font-semibold text-foreground" : "text-muted-foreground")}>
-              <Icon weight={on ? "fill" : "regular"} className={cn("size-6", on && "text-primary")} />{label}
+              <Icon weight={on ? "fill" : "regular"} className={cn("size-6", on && "text-primary")} />{short ?? label}
               {label === "Notifications" && badge("absolute top-1 left-1/2 ml-1")}
             </Link>
           );

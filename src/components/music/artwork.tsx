@@ -51,8 +51,8 @@ export function ArtistTile({ artist }: { artist: Artist }) {
   return (
     <Link href={`/artists/${artist.id}`} className="group block min-w-0 text-center">
       <ArtistImage artist={artist} />
-      <p className="mt-4 truncate font-semibold group-hover:text-primary">{artist.name}</p>
-      <p className="truncate text-sm text-muted-foreground">{count === 1 ? "1 release" : `${count} releases`}</p>
+      <p className="mt-4 line-clamp-2 font-semibold group-hover:text-primary">{artist.name}</p>
+      <p className="line-clamp-2 text-sm text-muted-foreground">{count === 1 ? "1 release" : `${count} releases`}</p>
     </Link>
   );
 }

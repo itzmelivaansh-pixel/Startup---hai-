@@ -56,7 +56,7 @@ function AlbumRanking({ listId, by }: { listId: string; by: "votes" | "rating" }
             <span className={cn("type-wide w-10 shrink-0 tabular-nums sm:w-20", i < 3 ? "text-3xl sm:text-6xl" : "text-xl text-muted-foreground sm:text-3xl")}>{i + 1}</span>
             <Link href={`/albums/${album.id}`} className="group flex min-w-0 flex-1 items-center gap-3 sm:gap-6">
               <AlbumArt album={album} className={cn("shrink-0", i < 3 ? "size-20 sm:size-32" : "size-14 sm:size-20")} />
-              <span className="min-w-0"><span className={cn("type-head line-clamp-2 group-hover:text-primary", i < 3 && "sm:text-2xl")}>{album.title}</span><span className="block truncate text-sm text-muted-foreground">{creditOf(album)}, {album.year}</span><Rating value={rating} className="mt-1 text-sm" /></span>
+              <span className="min-w-0"><span className={cn("type-head line-clamp-2 group-hover:text-primary", i < 3 && "sm:text-2xl")}>{album.title}</span><span className="line-clamp-2 text-sm text-muted-foreground">{creditOf(album)}, {album.year}</span><Rating value={rating} className="mt-1 text-sm" /></span>
             </Link>
             <span className="flex shrink-0 flex-col items-center sm:flex-row sm:gap-1">
               <button type="button" aria-pressed={mine === 1} aria-label={`Vote ${album.title} up`} onClick={() => actions.vote(key, 1)} className={arrow}><ArrowBigUp weight={mine === 1 ? "fill" : "regular"} /></button>
@@ -82,7 +82,7 @@ function ArtistRanking() {
             <Link href={`/artists/${artist.id}`} className="group flex items-center gap-3 sm:gap-6">
               <span className={cn("type-wide w-10 shrink-0 tabular-nums sm:w-20", i < 3 ? "text-3xl sm:text-6xl" : "text-xl text-muted-foreground sm:text-3xl")}>{i + 1}</span>
               <ArtistImage artist={artist} className={cn("shrink-0", i < 3 ? "size-20 sm:size-32" : "size-14 sm:size-20")} />
-              <span className="min-w-0"><span className="heading-5 block truncate group-hover:text-primary">{artist.name}</span><span className="text-sm text-muted-foreground">{posts} {posts === 1 ? "post" : "posts"}, {comments} {comments === 1 ? "comment" : "comments"}</span></span>
+              <span className="min-w-0"><span className="heading-5 line-clamp-2 group-hover:text-primary">{artist.name}</span><span className="text-sm text-muted-foreground">{posts} {posts === 1 ? "post" : "posts"}, {comments} {comments === 1 ? "comment" : "comments"}</span></span>
             </Link>
           </li>
         ))}

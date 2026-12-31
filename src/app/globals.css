@@ -46,10 +46,10 @@
 }
 
 @theme {
-  /* Type: one family, three weights, eight sizes. */
+  /* Type: Commit Mono, with Anek only for the Indian scripts it does not draw. One look, three weights, eight sizes. */
   --font-*: initial;
-  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", "Anek Tamil Variable",
-    "Anek Malayalam Variable", "Anek Gurmukhi Variable", system-ui, sans-serif;
+  --font-sans: "Commit Mono Variable", "Anek Devanagari Variable", "Anek Tamil Variable",
+    "Anek Malayalam Variable", "Anek Gurmukhi Variable", ui-monospace, monospace;
   --font-weight-*: initial;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
@@ -152,19 +152,19 @@
   }
 }
 
-/* Anek has a width axis, so hierarchy comes from shape as well as size. */
-@utility type-wide { font-stretch: 114%; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
-@utility type-head { font-stretch: 106%; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
-/* Named heading styles. Each one sets size, width and weight together: use these, not loose sizes. */
-@utility heading-1 { font-size: var(--text-6xl); font-stretch: 114%; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
-@utility heading-2 { font-size: var(--text-5xl); font-stretch: 114%; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
-@utility heading-3 { font-size: var(--text-3xl); font-stretch: 114%; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-@utility heading-4 { font-size: var(--text-2xl); font-stretch: 106%; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
-@utility heading-5 { font-size: var(--text-xl); font-stretch: 106%; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
+/* Commit Mono letters are all equally wide, so hierarchy comes from size and weight, and large text is set tighter. */
+@utility type-wide { font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
+@utility type-head { font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+/* Named heading styles: use these, not loose sizes. Each steps down one size on phones, where wide letters need the room. */
+@utility heading-1 { font-size: var(--text-6xl); font-weight: 700; letter-spacing: -0.05em; line-height: 1.1; }
+@utility heading-2 { font-size: var(--text-3xl); font-weight: 700; letter-spacing: -0.05em; line-height: 1.1; @media (width >= 40rem) { font-size: var(--text-5xl); } }
+@utility heading-3 { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.04em; line-height: 1.2; @media (width >= 40rem) { font-size: var(--text-3xl); } }
+@utility heading-4 { font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; @media (width >= 40rem) { font-size: var(--text-2xl); } }
+@utility heading-5 { font-size: var(--text-base); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; @media (width >= 40rem) { font-size: var(--text-xl); } }
 /* The only gradient in the product: the landing headline, on the text itself. */
 @utility text-hero { background: linear-gradient(to right, #ffffff, #9b9b9b); background-clip: text; color: transparent; }
 /* Lettering inside artwork tiles. Its size follows the tile, which is the one exception to the type scale. */
-@utility type-cover { font-stretch: 78%; font-weight: 700; line-height: 1; }
+@utility type-cover { font-weight: 700; letter-spacing: -0.06em; line-height: 1; }
 
 /* Makes a short text link at least 44px tall to the touch, without moving anything. */
 @utility tap { position: relative; display: inline-block; &::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: max(100%, 44px); translate: 0 -50%; } }

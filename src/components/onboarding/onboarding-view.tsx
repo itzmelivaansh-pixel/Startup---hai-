@@ -97,7 +97,7 @@ function Steps({ step, setStep }: { step: number; setStep: (n: number) => void }
                   return (
                     <button key={a.id} type="button" aria-pressed={on} onClick={() => put({ artistIds: flip(form.artistIds, a.id) })} className="group min-w-0 text-center">
                       <span className="relative block"><ArtistImage artist={a} className={on ? "outline-2 outline-offset-2 outline-primary" : ""} />{on && <span className="absolute right-0 bottom-0 grid size-6 place-items-center rounded-full bg-primary text-primary-foreground"><Check className="size-4" /></span>}</span>
-                      <span className="mt-3 block truncate text-sm group-hover:text-primary">{a.name}</span>
+                      <span className="mt-3 line-clamp-2 text-sm group-hover:text-primary">{a.name}</span>
                     </button>
                   );
                 })}
